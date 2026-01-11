@@ -1,46 +1,22 @@
+"""PinHan - 拼音→汉字（P2C）
+
+当前版本提供基于 T5 的端到端推理与训练脚本。
+
+快速使用：
+    from pinhan import P2CEngine
+    e = P2CEngine(model_dir='models/p2c-t5')
+    print(e.convert('ni hao'))  # 你好
+
+命令行：
+    python -m pinhan.ime_next.infer_p2c --text "ni hao, shi jie!"
+    python -m pinhan.ime_next.test_story --file data/story_pinyin.txt
 """
-PinHan - 轻量级智能拼音输入法引擎
 
-纯词典版，专为嵌入式/MCU 设备优化
-"""
+__version__ = "2.0.0"
 
-__version__ = "0.1.0"
-
-from pinhan.engine import (
-    IMEEngineV3,
-    create_engine_v3,
-    EngineConfig,
-    EngineOutput,
-    CandidateResult,
-    DictionaryService,
-    PinyinUtils,
-    get_dict_service,
-    PinyinCorrector,
-    CorrectionCandidate,
-    create_corrector_from_dict,
-    PinyinSegmenter,
-    SegmentResult,
-    create_segmenter_from_dict,
-)
+from pinhan.ime_next import P2CEngine
 
 __all__ = [
     "__version__",
-    # 引擎
-    "IMEEngineV3",
-    "create_engine_v3",
-    "EngineConfig",
-    "EngineOutput",
-    "CandidateResult",
-    # 字典
-    "DictionaryService",
-    "PinyinUtils",
-    "get_dict_service",
-    # 纠错
-    "PinyinCorrector",
-    "CorrectionCandidate",
-    "create_corrector_from_dict",
-    # 切分
-    "PinyinSegmenter",
-    "SegmentResult",
-    "create_segmenter_from_dict",
+    "P2CEngine",
 ]

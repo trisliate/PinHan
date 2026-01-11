@@ -36,15 +36,12 @@ dist/
 pip-wheel-metadata/
 
 # === Data (Large Files) ===
-# 大型数据源 - 需要手动下载或构建
-data/sources/SUBTLEX-CH/
-data/sources/*.txt.gz
-data/*/*.jsonl
+# 大型数据源 - 需要手动下载或构建；数据文件本身不入版本控制
+data/sources/
+data/lexicon/
+data/*.txt
+data/*.jsonl
 zhwiki-latest-pages-articles.xml
-
-# === 保留编译词典和扩展词库 ===
-!data/dicts/
-!data/extensions/
 
 # === Logs ===
 logs/
@@ -66,7 +63,10 @@ desktop.ini
 .env
 .env.*
 
-# === Temporary ===
+# === Models & Checkpoints ===
+# 预训练模型、checkpoint、训练输出 - 都不入版本控制
+models/
+checkpoints/
 outputs/
-tmp/
-temp/
+*.safetensors
+*.bin
