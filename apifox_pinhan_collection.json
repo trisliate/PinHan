@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "PinHan LLM API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "PinHan API collection for Apifox/Postman import"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "API Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api",
+          "host": ["{{baseUrl}}"],
+          "path": ["api"]
+        }
+      }
+    },
+    {
+      "name": "Convert (LLM)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pinyin\": \"nihaozhongguo\",\n  \"top_k\": 5,\n  \"mode\": \"llm\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/convert",
+          "host": ["{{baseUrl}}"],
+          "path": ["convert"]
+        }
+      }
+    },
+    {
+      "name": "Convert (Auto)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pinyin\": \"qinghuadaxue\",\n  \"top_k\": 5,\n  \"mode\": \"auto\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/convert",
+          "host": ["{{baseUrl}}"],
+          "path": ["convert"]
+        }
+      }
+    },
+    {
+      "name": "Convert (Dict)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pinyin\": \"beijingdaxue\",\n  \"top_k\": 5,\n  \"mode\": \"dict\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/convert",
+          "host": ["{{baseUrl}}"],
+          "path": ["convert"]
+        }
+      }
+    },
+    {
+      "name": "Chat",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"帮我用一句话介绍大语言模型\",\n  \"stream\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/chat",
+          "host": ["{{baseUrl}}"],
+          "path": ["chat"]
+        }
+      }
+    },
+    {
+      "name": "Reset Context",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reset",
+          "host": ["{{baseUrl}}"],
+          "path": ["reset"]
+        }
+      }
+    },
+    {
+      "name": "Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/stats",
+          "host": ["{{baseUrl}}"],
+          "path": ["stats"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ]
+}

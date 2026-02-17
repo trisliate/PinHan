@@ -1,15 +1,11 @@
-# IME-SLM 依赖清单
-
-# 核心框架
-torch==2.5.1
-
-# API 服务（模块10引入）
+orjson>=3.9.0
+jieba>=0.42.1
+pypinyin>=0.50.0
 fastapi>=0.115.0
 uvicorn>=0.32.0
 
-# 测试
-pytest>=8.0.0
-
-# 代码质量
-black>=24.0.0
-ruff>=0.8.0
+# LLM 核心依赖
+torch>=2.1.0
+transformers>=4.51.0
+modelscope>=1.10.0
+accelerate>=0.25.0

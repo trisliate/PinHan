@@ -28,24 +28,35 @@ pip-wheel-metadata/
 coverage.xml
 htmlcov/
 
-# Data outputs and large files (only cache/temp files)
+# Data files and outputs
 *.sqlite3
 *.db
 outputs/
-data/
 
-# Model checkpoints (too large for git)
+# Large data files (download separately)
+data/mapull_word.json
+data/phrase_pinyin.txt
+data/cedict_ts.u8
+data/university.sql
+
+# Build artifacts
+build/dict/
+build/lexicon/
+
+# Model checkpoints (not used)
 checkpoints/
 *.pt
 *.pth
 *.ckpt
 *.bin
 
-# Large dataset (Wiki dump) - too large for git
-zhwiki-latest-pages-articles.xml
+# ruff
+.ruff_cache/
 
-# CC-CEDICT source file (can be re-downloaded)
-preprocess/cedict.txt.gz
+# Large dataset files
+zhwiki-latest-pages-articles.xml
+cedict*.txt.gz
+*.gz
 
 # OS files
 .DS_Store
